@@ -69,7 +69,20 @@ if display_plot:
 
 # ----------------------------- MR acquisition settings -------------------------------------------#
 dim1, dim2   = singlet_soms.shape[2], singlet_soms.shape[3]
-n_std        = 15  # # is the always 15 for all acceleration factors ? KL: Yes
+
+# about the added complex noise -----------------------------------------------------------
+# n_std below is the same value used in our previous CNN-IO paper and was visually verified 
+# by clinicians for 8-coil, fully sampled root-sum-of-squares (rSOS) reconstructions. 
+# Note that in this work complex noise with standard deviation n_std is added to 
+# the unnormalized  k-space data. Also, the complex standard deviation (or complex RMS) 
+# is scaled by n_std / √2 before being added independently to the real and imaginary components.
+
+# If FFT transforms are performed using the "ortho" normalization option and zero-mean 
+# complex noise is explicitly added, the corresponding n_std value must be recalculated as:
+# n_std = n_std /[sqrt(2)*sqrt(h*w)]
+# where (h) and (w) are the image height and width, respectively.
+# ------------------------------------------------------------------------------------------
+n_std        = 15  
 n_coil       = 8
 cmpr_dtype   = 'float32'
 batch_size   = te_half_size if demo else 320 #bs reduced for demo run

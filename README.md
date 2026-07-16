@@ -7,14 +7,19 @@ The signal content can be adapted to a signal-present versus signal-absent confi
 
 ## Requirements
 
-To run the DLMO code, begin by cloning the following GitHub repository: 
+To run the DLMO code, begin by cloning the following GitHub repository (with Git-LFS extension installed): 
 ```
 git clone https://github.com/DIDSR/DLMO.git
 ```
-The trained models uploaded to this repository total approximately 2.17 GB. In case of bandwidth issues or if you only need to use the code, you can enable GitHub’s smudging option to download the models as pointers instead.
+The pretrained model weights uploaded to this repository total approximately 1.45 GB. In case of bandwidth issues or other reasons that prevent the pretrained weights from downloading completely, explicitly download the weights as follows:
 ```
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/DIDSR/DLMO.git #to avoid LFS quota issue and download this repo without the trained models
-git lfs pull #in case you decide that you will fully download all the models in this repo
+cd DLMO
+git lfs install
+git lfs pull 
+```
+If you only need to use the code and not the pretrained models, you can enable GitHub’s smudging option to download the models as pointers instead.
+```
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/DIDSR/DLMO.git #to avoid LFS quota issue and download this repo without the pretrained weights
 ```
 [Create the required environments:](https://github.com/DIDSR/DLMO/tree/main/requirements)
 ```

@@ -56,6 +56,13 @@ Example codes below demonstrate how to run the DLMO assessment methodology for a
 
     Run the MRMC[^refMRMC]-based statistical analysis to ensure DLMO operates at the same level as human experts. This part includes sample size estimation using a pilot study and pivotal-study similarity testing to demonstrate that DLMO and human performance are within a predefined margin of 0.1. It uses source code from the iMRMC package[^refiMRMC]. We have included relevant R files from the package; therefore, pre-installation of the iMRMC library is not recommended. 
 
+## Correction to Reported Acceleration Factors
+
+The acceleration factors previously labeled as **4×** and **8×** should be **4.9×** and **16.4×**, respectively.
+
+This discrepancy arose because we used the **Berkeley Advanced Reconstruction Toolbox (BART)**[^refBART] to generate the undersampling masks. In BART, the acceleration parameters specified for the two phase-encoding directions are applied **multiplicatively**, rather than additively as we had originally assumed. Specifically, we used Poisson-disc sampling with acceleration parameters of **(2, 2)** and **(4, 4)** in the two phase-encoding directions (\(k_y, k_z\)), resulting in effective acceleration factors of approximately **4.9×** (20.6% of the original k-space data retained) and **16.4×** (6.1% of the original k-space data retained), respectively.
+
+This relabeling does **not** affect the methodology, analyses, results, or conclusions of this work. It only corrects the reported effective acceleration factors.
 
 ## License and Copyright
 DLMO is distributed under CC0 1.0 Liscense. See [LICENSE](https://github.com/DIDSR/DLMO/tree/main/LICENSE) for more information.
@@ -77,10 +84,11 @@ If you use the DLMO data or code in your project, please cite its [arXiv paper](
 [^refDDPM]: J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” Advances in neural information processing systems, vol. 33, pp. 6840–6851, 2020.
 [^refMRMC]: N. A. Obuchowski, “Multireader receiver operating characteristic studies: a comparison of study designs,” Acad. Radiol., vol. 2, no. 8, pp.709–716, 1995.
 [^refiMRMC]:FDA/CDRH, “iMRMC: Software for the Statistical Analysis of multi-reader multi-case studies,” RST Catalog, 2022, https://doi.org/10.5281/ZENODO.6628838.
+[^refBART]: J. I. Tamir, F. Ong, J. Y. Cheng, M. Uecker, and M. Lustig, “Generalized magnetic resonance image reconstruction using the Berkeley advanced reconstruction toolbox,” in ISMRM Workshop on Data Sampling & Image Reconstruction, Sedona, AZ, vol. 7, 2016, p. 8.
 <!--
 1. "HCP-Young Adult 2025,” https://www.humanconnectome.org/study/hcp-young-adult/document/hcp-young-adult-2025-release, 2025.
 2. K. Li, H. Li, K. J. Myers, and M. A. Anastasio, “Estimating task-based performance bounds for accelerated MRI image reconstruction methods by use of learned-ideal observers,” in Medical Imaging 2025: Image Perception, Observer Performance, and Technology Assessment, vol. 13409. SPIE, 2025, pp. 125–129.
 3. 
-4. J. I. Tamir, F. Ong, J. Y. Cheng, M. Uecker, and M. Lustig, “Generalized magnetic resonance image reconstruction using the Berkeley advanced reconstruction toolbox,” in ISMRM Workshop on Data Sampling & Image Reconstruction, Sedona, AZ, vol. 7, 2016, p. 8.
+
 5. FDA/CDRH, “iMRMC: Software for the Statistical Analysis of multi-reader multi-case studies,” RST Catalog, 2022, https://doi.org/10.5281/ZENODO.6628838.
 -->

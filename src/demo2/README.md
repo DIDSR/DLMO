@@ -43,7 +43,7 @@ Note that the limiting conditions for different acceleration factor using iFFT-b
 
 The shaded box indicates combinations of intensity and signal length used to generate testing images that encompass limiting conditions (for acceleration factors 4 and 8), to evaluate whether AI-based reconstruction provides better discriminatory capability than conventional iFFT-based reconstruction.
 
-The relevance of this 2AFC study can also be inferred from its close alignment with the smallest signal length (~4 mm) and the lowest signal intensity (~0.3), which are similar to those observed in non-specific white lesion (NSWL) distributions from the fastMRI+ dataset. For this analysis, we predominantly included NSWLs with height and width < 20 px  from the  fastMRI+ dataset.
+The relevance of this 2AFC study can also be inferred from its close alignment with the smallest signal length (~4 mm) and the lowest signal intensity (~0.3), which are similar to those observed in non-specific white lesion (NSWL) distributions from the fastMRI+ dataset[^reffastmri+]. For this analysis, we predominantly included NSWLs with height and width < 20 px  from the  fastMRI+ dataset.
 
 <p align="left">
 	 <img src="../../docs/pics/nswl_dist.svg"  width="600">
@@ -54,3 +54,5 @@ From these plots, we observe that NSWLs can be as small as 4–5 px in both widt
 We want our imaging system and its reconstruction method to perform as well as possible under limiting conditions—i.e., to enable detection and discrimination of the most challenging combinations of signal length and signal intensity. Accordingly, we assess whether discriminatory performance using AI-based reconstruction at an acceleration factor of 4 matches that of iFFT-based reconstruction at an acceleration factor of 1. Similar comparisons are made across other acceleration factors.
 
 These comparisons are first performed along the boundary for a given acceleration factor (i.e., at 0.7 when comparing $4\times$ with $1\times$, and at 1.3 when comparing $8\times$ with $1\times$, corresponding to the shaded boxes in the above listed 2AFC table). If the accelerated reconstruction yields performance comparable to the fully sampled case, the signal intensity is then sequentially decreased (e.g., to 0.6 for the $4\times$ vs. $1\times$ comparison).
+
+[^reffastmri+]: R. Zhao, B. Yaman, Y. Zhang, R. Stewart, A. Dixon, F. Knoll, Z. Huang, Y. W. Lui, M. S. Hansen, and M. P. Lungren, “fastMRI+, clinical pathology annotations for knee and brain fully sampled magnetic resonance imaging data,” Scientific Data, vol. 9, no. 1, p. 152, 2022.
